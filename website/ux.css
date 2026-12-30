@@ -1,0 +1,108 @@
+/* Trail Trust Travel: interaction layer. Loaded after the main stylesheet. */
+:root{--fast:.16s;--mid:.24s;--spring:cubic-bezier(.2,1.25,.4,1);interpolate-size:allow-keywords}
+#enquiry{scroll-margin-top:var(--header-h)}
+
+/* Frequency of use + Doherty: things people do all the time answer in under 0.2 s */
+.nav-link:before,.button:before,.button__label,.text-link:before,.text-link:after,.trek-row__name,.trek-row__blaze,.guide-teaser__link:before,.guide-teaser__title,.faq__item summary:after{transition-duration:var(--fast)}
+.next-trek__link:before{transition-duration:var(--mid)}
+.button:active,.ask__btn:active,.copy:active,.ask__opt:active{scale:.97}
+.button,.ask__btn,.copy,.ask__opt{transition:scale .08s,background-color var(--fast),color var(--fast)}
+@media (max-width:767px){
+  .site-nav{transition:clip-path var(--mid) var(--ease),visibility 0s var(--mid)}
+  .site-header.is-open .site-nav{transition:clip-path var(--mid) var(--ease),visibility 0s}
+}
+/* from the keyboard: no animation at all */
+html[data-key] :is(.site-nav,.ask,.ask__body,.ask-dim,.seg__thumb,.xf>*){transition:none!important}
+
+/* Crossfade icons with blur */
+.xf{display:inline-grid;place-items:center;width:1.25rem;height:1.25rem;flex:none}
+.xf>*{grid-area:1/1;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity var(--fast),filter var(--fast),scale var(--fast)}
+.xf>:last-child,.is-on>.xf>:first-child{opacity:0;filter:blur(4px);scale:.55}
+.is-on>.xf>:last-child{opacity:1;filter:none;scale:1}
+.menu-button{gap:.55rem}
+
+/* Copy button */
+.copy{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-width:5.75rem;min-height:44px;padding:0 .8rem;background:var(--slate);color:var(--snow);font:600 .9375rem/1 var(--f-body);cursor:pointer;border:0}
+.copy:hover{background:var(--blaze)}
+.copy.is-on{background:var(--snow);color:var(--slate)}
+.contact__details .copy.is-on{background:var(--blaze);color:var(--snow)}
+.ask .copy{background:rgb(242 245 246/.14)}
+.ask .copy:hover{background:var(--blaze)}
+.ask .copy.is-on{background:var(--snow);color:var(--slate)}
+.copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}
+
+/* Fitts: bigger targets where fingers land */
+.contact__details a{min-height:44px}
+.price-ask{margin-top:.7rem;min-height:48px;padding:.7rem 1rem;font-size:.8125rem;justify-self:start;text-align:center}
+@media (pointer:coarse){.site-footer .utility-link,.crumbs a{display:inline-flex;align-items:center;min-height:44px}}
+
+/* Hick: one question first, the rest behind a click */
+.filters{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem var(--gutter)}
+.seg{border:0;padding:0;margin:0;min-width:0;max-width:38rem;grid-column:1/-1}
+.seg legend{padding:0;margin-bottom:.5rem;font:700 var(--t-m)/1.2 var(--f-display)}
+.seg__track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;box-shadow:inset 0 0 0 1.5px rgb(19 32 41/.35);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.seg__thumb{position:absolute;inset:0 auto 0 0;width:25%;background:var(--slate);transform:translateX(calc(var(--i,0)*100%));transition:transform var(--mid) var(--spring);cursor:grab}
+.seg__track.is-drag .seg__thumb{transition:none;cursor:grabbing}
+.seg__opt{position:relative;display:grid;place-items:center;min-height:52px;padding:0 .25rem;text-align:center;font-weight:600;line-height:1.15;cursor:pointer}
+.seg__opt input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;margin:0;cursor:pointer}
+.seg__opt span{pointer-events:none;transition:color var(--fast)}
+.seg__opt input:checked+span{color:var(--snow)}
+.seg__opt:has(input:focus-visible){outline:3px solid var(--blaze);outline-offset:2px;z-index:1}
+.more{grid-column:1}
+.more summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:.25em;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary:hover{color:var(--blaze)}
+.more__grid{display:grid;grid-template-columns:repeat(2,minmax(0,15rem));gap:.9rem .75rem;padding-top:.5rem}
+.filters .filters__count{grid-column:auto;margin:0;min-height:44px;display:flex;align-items:center;font-size:1rem;color:var(--slate)}
+.none{padding:2rem 0;display:grid;gap:1rem;justify-items:start}
+[hidden]{display:none!important}
+.trek-enquiry .field:has(select[name=trek]){display:none}
+.trek-enquiry .field:has(input[name=dates]){grid-column:auto}
+
+/* Expand the same element: answers grow out of their own question */
+.faq__item::details-content,.more::details-content{block-size:0;overflow:clip;transition:block-size var(--mid) var(--ease),content-visibility var(--mid) allow-discrete}
+.faq__item[open]::details-content,.more[open]::details-content{block-size:auto}
+html[data-key] :is(.faq__item,.more)::details-content{transition:none}
+
+/* Stage the focus */
+@media (hover:hover){
+  .trek-index .trek-row{transition:opacity var(--fast)}
+  .trek-index:has(.trek-row__link:hover) .trek-row:not(:hover){opacity:.42}
+}
+.ask-dim{position:fixed;inset:0;z-index:69;background:rgb(20 35 46/.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity var(--mid),visibility 0s var(--mid)}
+.ask-dim.is-open{opacity:1;visibility:visible;transition:opacity var(--mid),visibility 0s}
+
+/* The Ask button: one element that is the button, then the panel */
+.ask-wrap{position:fixed;z-index:70;right:1rem;bottom:calc(var(--alt-h) + 1rem);width:min(23rem,calc(100vw - 2rem));pointer-events:none;filter:drop-shadow(0 5px 12px rgb(20 35 46/.35));transition:translate var(--mid) var(--ease),opacity var(--fast),visibility 0s}
+.ask-wrap.is-away,.site-header.is-open~.ask-wrap{translate:0 5rem;opacity:0;visibility:hidden;transition:translate var(--mid) var(--ease),opacity var(--fast),visibility 0s var(--mid)}
+.ask{position:relative;pointer-events:auto;background:var(--blaze);color:var(--snow);clip-path:inset(calc(100% - 56px) 0 0 calc(100% - var(--w,8rem)));transition:clip-path .3s var(--ease),background-color .3s,transform .32s var(--spring)}
+.ask.is-open{clip-path:inset(0);background:var(--dusk)}
+.ask.is-drag{transition:none}
+.ask__body{padding:0 1.25rem 1rem;opacity:0;visibility:hidden;transition:opacity .12s,visibility 0s .12s}
+.ask.is-open .ask__body{opacity:1;visibility:visible;transition:opacity var(--fast) .08s,visibility 0s}
+.ask__grab{display:grid;gap:.9rem;padding-bottom:.6rem;touch-action:none;cursor:grab}
+.ask__grab:before{content:"";justify-self:center;width:2.75rem;height:4px;margin-top:.7rem;background:rgb(242 245 246/.45)}
+.ask__title{font:800 1.375rem/1.15 var(--f-display);letter-spacing:-.01em}
+.ask__text{line-height:1.45;color:rgb(242 245 246/.86)}
+.ask__opt{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin-top:.9rem;padding:0 1rem;background:var(--blaze);color:var(--snow);font-weight:700}
+.ask__opt:hover{background:#9e2614}
+.ask__mail{justify-content:space-between;margin-top:.75rem;padding-left:.1rem}
+.ask__mail a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.ask__foot{height:56px}
+.ask__btn{position:absolute;right:0;bottom:0;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;height:56px;padding:0 1.35rem;color:inherit;font:700 1rem/1 var(--f-body);background:none;border:0;cursor:pointer}
+.ask__btn:focus-visible{outline-offset:-5px;outline-color:var(--snow)}
+.ask__word{display:inline-grid;text-align:left}
+.ask__word>*{grid-area:1/1;transition:opacity var(--fast),filter var(--fast)}
+.ask__word>:last-child,.is-on>.ask__word>:first-child{opacity:0;filter:blur(4px)}
+.is-on>.ask__word>:last-child{opacity:1;filter:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (max-width:600px){
+  .more__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seg__opt{font-size:.9375rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .ask,.ask-wrap,.ask__body,.ask-dim,.seg__thumb,.site-nav,.xf>*,.ask__word>*,.button,.copy{transition-duration:.01s!important;transition-delay:0s!important}
+  :is(.faq__item,.more)::details-content{transition:none}
+}
+@media print{.ask-wrap,.ask-dim{display:none}}

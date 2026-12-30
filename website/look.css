@@ -1,0 +1,117 @@
+/* Trail Trust Travel: the 20 look rules. Loaded last. Numbers match the list. */
+
+/* 4, 12, 16: every neutral sits on one blue hue (205), every red on one hue (8). Dark mode uses a muted red. */
+:root{
+  color-scheme:light dark;
+  --glacier:light-dark(#edf1f4,#121b22); --slate:light-dark(#132029,#dfe6eb); --moraine:light-dark(#4b5a64,#a3b1bb);
+  --snow:#f1f4f6; --dusk:light-dark(#14232e,#0b1217); --blaze:light-dark(#b8301c,#d8806f);
+  --c-line:light-dark(rgb(19 32 41/.14),rgb(223 230 235/.18));
+  --on-slate:light-dark(#f1f4f6,#121b22); --on-blaze:light-dark(#fff0ed,#2b100b);
+  --panel:light-dark(#fff,#1a2630); --coral:light-dark(#ef8f80,#d8806f); --deep:light-dark(#9e2718,#e39a8c)
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+html,body{background:var(--glacier);color:var(--slate)}
+.route,.route__stage,.notice,.form-alert,.form-done,.field input,.field select,.field textarea,.seg__track{background-color:var(--panel);color:var(--slate)}
+.field input,.field select,.field textarea,.seg__track{border-color:light-dark(rgb(19 32 41/.35),rgb(223 230 235/.35))}
+.seg__track{box-shadow:inset 0 0 0 1.5px light-dark(rgb(19 32 41/.35),rgb(223 230 235/.35))}
+.skyline__far{fill:light-dark(#c2ccd3,#26333d)}
+.skyline__mid{fill:light-dark(#4b5a64,#33424d)}
+.skyline__near{fill:light-dark(#14232e,#0b1217)}
+.skyline__clouds [fill="#8c9ba5"]{fill:light-dark(#8c9ba5,#1b262e)}
+.skyline__clouds [fill="#f6f9fa"]{fill:light-dark(#f6f9fa,#3d4c57)}
+.skyline__clouds [fill="#ffffff"]{fill:light-dark(#fff,#4b5a64)}
+.wordmark__mark [fill="#132029"]{fill:var(--slate)}
+.wordmark__mark [fill="#edf1f4"]{fill:var(--glacier)}
+.altimeter,.cta{background:light-dark(#132029,#0b1217);color:var(--snow)}
+.statement__facts .mono,.altimeter__label,.cta__alt{color:var(--coral)}
+.field__error{color:var(--deep)}
+
+/* 9: text on a coloured ground takes its tint */
+.button,.copy,.seg__opt input:checked+span,.skip-link,::selection{color:var(--on-slate)}
+.nav-link:hover,.nav-link:focus-visible,.text-link:hover,.text-link:focus-visible,.button:hover,.button:focus-visible,.button--light:hover,.button--light:focus-visible,.next-trek__link:hover,.copy:hover,.contact__details .copy.is-on{color:var(--on-blaze)}
+.next-trek__link:hover .next-trek__label{color:var(--on-blaze)}
+.button--light{color:#132029}
+.ask{color:var(--on-blaze)}
+.ask.is-open{color:var(--snow)}
+.ask__opt{background:light-dark(#b8301c,#d8806f);color:var(--on-blaze)}
+.ask__opt:hover{background:light-dark(#9e2718,#e39a8c)}
+.ask .copy{color:var(--snow)}
+.ask .copy:hover{color:var(--on-blaze)}
+.ask .copy.is-on{background:var(--snow);color:#132029}
+
+/* 1, 3: long text left, regular weight */
+p,li,dd,blockquote{text-align:left}
+.statement__text{font-weight:400}
+.more summary,.seg__opt,.ask__mail a{font-weight:400}
+
+/* 6: headlines about 1.1, body stays loose */
+.display,.section-title,.page-title,.chapter__title,.trek-row__name,.day__title,.ask__title,.seg legend,.guide-teaser__title,.team__name,.part__title,.contact__h,.trek-guide__grid h3{line-height:1.1}
+.statement__text{line-height:1.25}
+
+/* 8: labels and buttons in sentence case */
+.button,.text-link,.nav-link,.menu-button,.altimeter__label,.altimeter__range,.skyline__name,.statement__facts .mono,.guide-teaser__more,.site-footer__h,.grade-scale__item dt,.field__label,.crumbs ol,.facts dt,.trek-photo__tag,.profile__readout-day,.day__num,.inex__h,.chapter__back,.rules .mono,.team__role,.contact__details dt,.glance dt{text-transform:none;letter-spacing:0}
+.facts dt,.field__label,.contact__details dt,.glance dt,.inex__h,.statement__facts .mono,.rules .mono,.site-footer__h,.day__num,.crumbs ol{font-size:.875rem}
+
+/* 2, 13: the line of text is half the button's height, and the sides get more room than the top */
+.button{min-height:3rem;padding:.75rem 1.5rem;font-size:1.125rem;line-height:1.5rem}
+.text-link,.nav-link{font-size:1.0625rem;line-height:1.375rem}
+.menu-button{font-size:1rem;line-height:1.375rem}
+.copy{min-width:8.25rem;padding:.6875rem 1.1rem;font-size:1rem;line-height:1.375rem}
+.seg__opt{min-height:2.875rem;font-size:1.0625rem;line-height:1.4375rem}
+.ask{clip-path:inset(calc(100% - 3.25rem) 0 0 calc(100% - var(--w,8rem)))}
+.ask.is-open{clip-path:inset(0)}
+.ask__btn,.ask__foot{height:3.25rem}
+.ask__btn{padding:0 1.4rem;font-size:1.125rem;line-height:1.625rem}
+.ask__opt{min-height:3.25rem;padding:.8125rem 1.25rem;font-size:1.125rem;line-height:1.625rem}
+.copy-form-note,.notice,.form-alert{padding:.75rem 1.25rem!important}
+.copy-form-note{background:light-dark(#132029,#1a2630)!important;color:var(--snow)!important}
+
+/* 20: the one button that matters is bigger than feels normal */
+.button--main{min-height:4.75rem;padding:1.1875rem 2.75rem;font-size:1.75rem;line-height:2.375rem}
+.trek-ask{margin-top:clamp(1.5rem,3vw,2.25rem)}
+
+/* 7: a few soft shadows, stacked */
+.ask-wrap{filter:drop-shadow(0 1px 1px rgb(20 35 46/.14)) drop-shadow(0 3px 5px rgb(20 35 46/.14)) drop-shadow(0 10px 18px rgb(20 35 46/.16))}
+
+/* 10: mixed sizes share a baseline */
+.filters{align-items:baseline}
+.filters .filters__count{display:block;min-height:0}
+.more summary{min-height:2.75rem}
+.copy-row,.enquiry__foot,.trek-row__days,.trek-row__meta,.crumbs ol,.day__meta{align-items:baseline}
+.contact__details .copy-row{align-items:center}
+.altimeter{align-items:baseline;padding-top:.55rem}
+.altimeter__track{align-self:flex-start;margin-top:.62rem}
+
+/* 11: help text sits under the label, not inside the field */
+.field__hint{font-size:.9375rem;line-height:1.35;color:var(--moraine)}
+
+/* 15, 18: stacked text is spaced by the smaller text; headings sit closer to what they introduce */
+.facts__item,.statement__facts li,.team__member,.guide-teaser__link,.trek-row__main{gap:.875rem}
+.field{gap:.5rem;align-content:start}
+.contact__details dd,.glance dd,.grade-scale__item dd,.rules li>:last-child{margin-top:.875rem}
+.rules li>:only-child{margin-top:0}
+.chapter__title,.day__meta,.day__text{margin-top:.875rem}
+.day__title{margin-top:.75rem}
+.trek-hero__summary,.chapter__lede{margin-top:var(--t-m)}
+
+/* 17: numbers in the trek table line up on the right */
+@media (min-width:1024px){
+  .trek-row__link{align-items:first baseline}
+  .trek-row__alt{justify-self:start;text-align:right}
+  .trek-row__days{justify-self:start;min-width:5rem;text-align:right}
+  .trek-row__price{text-align:right}
+}
+@media (max-width:767px){
+  .nav-link{font-size:2.5rem;line-height:1.1}
+}
+@media (max-width:600px){
+  .button--main{display:flex;width:100%;min-height:4.25rem;padding:1.0625rem 1.25rem;font-size:1.5rem;line-height:2.125rem}
+  .seg__opt{font-size:1rem;line-height:1.4375rem}
+  .hero__ctas{width:100%}
+}
+.site-footer__h,.inex__h,.prose h2{line-height:1.1}
+.grade-scale__item dt,.grade-scale__item dt .mono{font-weight:400}
+.ask__word>:last-child{justify-self:end}
+.ask__btn .xf{transition:translate .2s var(--ease)}
+.ask__btn.is-on .xf{translate:var(--shift,0)}
